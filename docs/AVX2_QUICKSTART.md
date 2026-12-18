@@ -2,6 +2,8 @@
 
 ## TL;DR - Fast Track Installation
 
+Run the commands below from the repository root.
+
 ```bash
 # 1. Install build dependencies
 pip install numpy setuptools wheel
@@ -67,7 +69,7 @@ python build_avx2.py --no-avx2 --install
 
 ## More Information
 
-See [docs/AVX2_BUILD_GUIDE.md](docs/AVX2_BUILD_GUIDE.md) for complete documentation.
+See [docs/AVX2_BUILD_GUIDE.md](AVX2_BUILD_GUIDE.md) for complete documentation.
 
 ---
 

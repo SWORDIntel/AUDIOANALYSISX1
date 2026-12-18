@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "datasets": [
+      "FREQ"
+    ]
+  },
+  "data": [
+    {
+      "measurementTime": "2026-12-17T10:05:00Z",
+      "frequency": 50.048
+    },
+    {
+      "measurementTime": "2026-12-17T10:05:15Z",
+      "frequency": 50.057
+    },
+    {
+      "measurementTime": "2026-12-17T10:05:30Z",
+      "frequency": 50.079
+    }
+  ]
+}

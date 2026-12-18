@@ -132,6 +132,7 @@ setup(
     long_description_content_type="text/markdown",
     url="https://github.com/SWORDIntel/AUDIOANALYSISX1",
     packages=find_packages(),
+    package_data={'audioanalysisx1': ['data/grid_sources/*.json']},
     ext_modules=ext_modules,
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -152,6 +153,9 @@ setup(
             'audioanalysisx1=audioanalysisx1.cli.simple:main',
             'audioanalysisx1-gui=audioanalysisx1.gui.app:main',
             'audioanalysisx1-tui=audioanalysisx1.cli.interactive:main',
+            'audioanalysisx1-live=audioanalysisx1.cli.live:main',
+            'audioanalysisx1-grid-feed=audioanalysisx1.cli.grid_feed:main',
+            'audioanalysisx1-grid-archive=audioanalysisx1.cli.grid_archive:main',
             'audioanalysisx1-api=audioanalysisx1.api.server:run_server',
             'voicemod=run_voice_modifier:main',
             'voicemod-gui=run_voice_modifier_gui:main',

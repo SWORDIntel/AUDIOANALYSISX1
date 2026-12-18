@@ -17,7 +17,14 @@ __classification__ = "SECRET"
 __device_id__ = 9
 __layer__ = 3
 
-from .fvoas import FVOASController
+def __getattr__(name):
+    # Keep optional driver/web/ML integrations out of lightweight analysis imports.
+    if name == 'FVOASController':
+        from .fvoas import FVOASController
+        globals()[name] = FVOASController
+        return FVOASController
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = ['FVOASController', '__version__']
 

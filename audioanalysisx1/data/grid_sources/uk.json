@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "country_code": "UK",
+  "regions": [
+    {
+      "id": "uk-gb",
+      "name": "Great Britain",
+      "country_code": "UK",
+      "nominal_hz": 50,
+      "synchronous_scope": "Great Britain synchronous grid (England, Scotland and Wales); excludes Northern Ireland.",
+      "status": "verified_public_historical",
+      "sources": [
+        {
+          "id": "neso-gb-historical-frequency",
+          "title": "System frequency data \u2014 January 2014 sample resource",
+          "publisher": "National Energy System Operator (NESO)",
+          "url": "https://api.neso.energy/dataset/cb1cc925-ecd8-4406-b021-3a3f368196e1/resource/0cd6ff2e-62ca-4fbf-8417-18b3539530e6/download/f-2014-1.csv",
+          "kind": "historical_frequency",
+          "access": "public",
+          "verification": "sample_verified",
+          "checked_on": "2026-12-17",
+          "cadence_seconds": 1,
+          "coverage": "Great Britain; January 2014 resource; 12 API samples verified at 2014-01-01 00:00:00 through 00:00:11. Monthly archive completeness and end date not audited.",
+          "csv": {
+            "timestamp_column": "dtm",
+            "frequency_column": "f",
+            "timezone": null,
+            "frequency_unit": "Hz",
+            "timestamp_format": "%d/%m/%Y %H:%M:%S"
+          },
+          "limitations": [
+            "Verified through bounded datastore API sample and a 512-byte HTTP 206 CSV prefix, not a full monthly download.",
+            "Raw CSV day-first timestamps are supported with the recorded strptime format; a bounded final-512-byte sample verified 31/01/2014 dates. For API-normalized ISO exports override timestamp_format to null.",
+            "Inspected timestamps and metadata do not document a timezone; require an explicitly verified timezone before import.",
+            "This resource covers Great Britain, not Northern Ireland."
+          ]
+        }
+      ],
+      "limitations": [
+        "Nominal 50 Hz detection does not itself establish historical matching or recording location.",
+        "Choose the appropriate dated archive resource and independently verify timestamp conventions; no timezone default is inferred."
+      ],
+      "topology_urls": [
+        "https://api.neso.energy/api/3/action/resource_show?id=0cd6ff2e-62ca-4fbf-8417-18b3539530e6"
+      ]
+    },
+    {
+      "id": "uk-ni",
+      "name": "Northern Ireland",
+      "country_code": "UK",
+      "nominal_hz": 50,
+      "synchronous_scope": "Island of Ireland synchronous grid with Ireland (SONI / EirGrid); separate from Great Britain.",
+      "status": "no_verified_public_historical",
+      "sources": [
+        {
+          "id": "eirgrid-soni-all-island-frequency",
+          "title": "Smart Grid Dashboard \u2014 All Island frequency",
+          "publisher": "EirGrid / SONI",
+          "url": "https://www.smartgriddashboard.com/all/frequency/",
+          "kind": "live_frequency",
+          "access": "public",
+          "verification": "metadata_verified",
+          "checked_on": "2026-12-17",
+          "cadence_seconds": 5,
+          "coverage": "All-island Ireland dashboard including Northern Ireland; real-time frequency page advertises five-second intervals and date/download controls. Historical sample and archive depth not verified.",
+          "limitations": [
+            "Five-second display cadence is not subsecond/one-second reference data.",
+            "No historical frequency CSV sample, timestamp schema or timezone verified.",
+            "A legacy service endpoint returned HTTP 503; no working historical API is asserted."
+          ]
+        }
+      ],
+      "limitations": [
+        "No public historical frequency sample verified in bounded research; this does not establish that no data exists.",
+        "Contact SONI/EirGrid for suitable historical data and its timestamp/cadence conventions.",
+        "Do not substitute Great Britain NESO history for Northern Ireland.",
+        "Synchronous-grid association is not precise geolocation; islanded or backup supplies can differ."
+      ],
+      "topology_urls": [
+        "https://www.soni.ltd.uk/community/projects-in-your-area/north-south-interconnector",
+        "https://www.smartgriddashboard.com/all/about/"
+      ]
+    }
+  ]
+}

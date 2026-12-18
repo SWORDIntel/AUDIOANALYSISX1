@@ -1,0 +1,25 @@
+{
+  "provenance": "Bounded verbatim excerpts checked 2026-12-17; intentionally not accepted frequency samples.",
+  "cases": [
+    {
+      "url": "https://fnetpublic.utk.edu/tabledisplay.html",
+      "schema": "sample_not_current",
+      "body_excerpt": "The frequency values displayed here on the public website are fed from a\n              set of sample data and do not represent the current system frequency."
+    },
+    {
+      "url": "https://fnetpublic.utk.edu/freqgauge.js?v=20260630",
+      "schema": "client_cache_buster",
+      "body_excerpt": "nextImage.src = \"freqgauge.php?timestamp=\" + Date.now();"
+    },
+    {
+      "url": "https://fnetpublic.utk.edu/freqsummary.php",
+      "schema": "colors_not_frequency",
+      "body_excerpt": "<interc>\n\t\t<name>WECC</name>\n\t\t<colorCode>#ffff00</colorCode>\n\t</interc>"
+    },
+    {
+      "url": "https://www.noga-iso.co.il/en/",
+      "schema": "blocked",
+      "body_excerpt": "<h2>The request is blocked.</h2>"
+    }
+  ]
+}

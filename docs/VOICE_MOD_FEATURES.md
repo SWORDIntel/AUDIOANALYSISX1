@@ -87,6 +87,8 @@ python run_voice_modifier_gui.py
 
 ## 📋 Quick Start
 
+Run the commands below from the repository root.
+
 ### 1. Install Dependencies
 
 ```bash
@@ -474,7 +476,7 @@ This framework now provides **both sides**:
 
 ## 📚 Documentation
 
-- **Full Guide**: `docs/VOICE_MODIFICATION_GUIDE.md`
+- **Full Guide**: [Voice modification guide](VOICE_MODIFICATION_GUIDE.md)
 - **API Documentation**: In-code docstrings
 - **Presets Library**: `audioanalysisx1/voicemod/presets.py`
 - **Examples**: Command-line examples in guide
@@ -494,7 +496,7 @@ This software is provided for educational and legitimate purposes. Users are sol
 
 ## 🔗 Links
 
-- **Detection Guide**: `docs/DETECTION_GUIDE.md`
-- **API Guide**: `docs/API_GUIDE.md`
+- **Detection Guide**: [Audio analysis](../README.md#audio-analysis)
+- **API Guide**: [API guide](API_GUIDE.md)
 - **GitHub**: https://github.com/SWORDIntel/AUDIOANALYSISX1
 - **Issues**: https://github.com/SWORDIntel/AUDIOANALYSISX1/issues

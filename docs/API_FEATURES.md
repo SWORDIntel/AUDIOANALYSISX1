@@ -56,6 +56,8 @@ AUDIOANALYSISX1 v2.0 introduces a comprehensive **REST API and WebSocket interfa
 
 ## 📋 Quick Start
 
+Run the commands below from the repository root.
+
 ### Start the API Server
 
 ```bash
@@ -152,9 +154,9 @@ class MyAnalyzer(AnalyzerPlugin):
 
 ## 📚 Documentation
 
-- **API Guide**: [docs/API_GUIDE.md](docs/API_GUIDE.md)
-- **Plugin Development**: [docs/PLUGIN_DEVELOPMENT.md](docs/PLUGIN_DEVELOPMENT.md)
-- **Examples**: [examples/api_integration_example.py](examples/api_integration_example.py)
+- **API Guide**: [docs/API_GUIDE.md](API_GUIDE.md)
+- **Plugin Development**: [docs/PLUGIN_DEVELOPMENT.md](PLUGIN_DEVELOPMENT.md)
+- **Examples**: [examples/api_integration_example.py](../examples/api_integration_example.py)
 - **Interactive Docs**: http://localhost:8000/docs (when server is running)
 
 ## 🔧 Configuration

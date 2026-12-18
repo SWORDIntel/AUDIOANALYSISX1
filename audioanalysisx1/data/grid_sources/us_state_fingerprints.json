@@ -1,0 +1,1861 @@
+{
+  "schema_version": 1,
+  "country_code": "US",
+  "scope": "research_not_validated_classifier",
+  "checked_on": "2026-12-17",
+  "candidate_catalog": "us.json",
+  "summary": {
+    "jurisdictions": 51,
+    "verified_state_specific": 0,
+    "research_candidate": 9,
+    "not_established": 42
+  },
+  "status_definitions": {
+    "verified_state_specific": "Reproducible measured state-specific reference/model validated independently across times,sites,devices and competing states. None qualifies.",
+    "research_candidate": "State-labelled measured site/campaign verified,not a state fingerprint.",
+    "not_established": "No state-labelled measured evidence verified in bounded sources,not proof of nonexistence."
+  },
+  "ambiguity_definitions": {
+    "shared_grid_not_state_border": "Political borders are not synchronous boundaries;states on same grid share dominant ENF.",
+    "multiple_subgrids": "AK/HI area umbrellas cover independent systems,not statewide synchronized supply.",
+    "within_state_and_cross_state_controls": "Test multiple sites/utilities per state against same-grid/border states;account for islands and historical topology."
+  },
+  "limitations": [
+    "No classifier,unique state frequencies,probabilities or deployment accuracy.",
+    "Single voice ENF differs from simultaneous multi-reference localization.",
+    "Metadata only;no bundled measurements or runtime loader integration.",
+    "No contemporaneous within-grid US public multi-site raw data verified here:FL2023,UT2019,CO2024 do not overlap;TX campaigns are nonoverlapping at College Station.",
+    "Gap-state URLs support topology only. This51-entry evidence/gap assessment uses bounded shared sources,not51exhaustive literature searches."
+  ],
+  "required_data_definitions": {
+    "synchronized_sites": "UTC-aligned simultaneous labelled local mains at multiple sites per state and competing same-grid states;calibration,uncertainty,utility/subgrid,clock and quality provenance.",
+    "independent_validation": "Held-out sites,dates,devices,seasons and cross-state/border controls;no overlapping-window leakage;report confusion,abstention,spatial-region area and coverage.",
+    "audio_transfer": "Paired known-origin consented test audio/mains,recorded clocks,SNR,coupling,resampling and codecs;test deployed window length and full speech path without actual call capture."
+  },
+  "methods": [
+    {
+      "id": "synchronized_reference_residuals",
+      "title": "Intra-grid residual and anchor-reference matching",
+      "evidence_urls": [
+        "https://doi.org/10.1109/ICASSP.2013.6638180",
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "evidence_scope": "US Eastern measured mains:10h3sites and4h5sites;1s estimates,10min segments,high-pass correlations/half-plane anchor constraints.",
+      "measured_us_states": [
+        "MD",
+        "NJ",
+        "GA",
+        "IL",
+        "NC"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "caveats": [
+        "Simultaneous query-to-anchor matching,not fixed state signatures or isolated-voice classification.",
+        "Paper accuracy is city containment in feasible regions,not51-state accuracy.",
+        "No calendar recording dates or raw files verified. Text says Raleigh NC;Fig.5(b) caption says Chapel Hill.",
+        "High-frequency residuals are vulnerable to low-SNR multimedia,averaging,codec and timing/sample-clock error."
+      ]
+    },
+    {
+      "id": "disturbance_propagation_phase",
+      "title": "Disturbance arrivals,propagation and synchronized phase",
+      "evidence_urls": [
+        "https://doi.org/10.1049/iet-gtd.2016.1851",
+        "https://fnetpublic.utk.edu/",
+        "https://fnetpublic.utk.edu/sample_events.html"
+      ],
+      "evidence_scope": "FNET/GridEye disturbance-location publication and network description of GPS-synchronized frequency,phase,voltage at120V outlets.",
+      "measured_us_states": [],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "caveats": [
+        "Locating a disturbance is not automatically locating its recorder.",
+        "Needs multi-site event arrivals,calibrated phase,known sensors,topology and propagation model;voice ENF has no guaranteed absolute UTC phase.",
+        "Plots/hosts-needed lists do not establish active sensors or open continuous state archives."
+      ]
+    },
+    {
+      "id": "short_timescale_spatial_statistics",
+      "title": "Short-timescale local fluctuation statistics",
+      "evidence_urls": [
+        "https://doi.org/10.1088/1367-2630/ac08b3"
+      ],
+      "evidence_scope": "Nordic-grid synchronous measured locations show distinct stochastic fluctuations/superstatistics,including below2s;not US-state data.",
+      "measured_us_states": [],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "caveats": [
+        "Evidence against all instantaneous synchronous signals being identical,not a stable state signature.",
+        "US transfer across time,devices and topology needs labelled data;1s means do not establish subsecond arrival/phase precision."
+      ]
+    },
+    {
+      "id": "grid_statistics_classifier",
+      "title": "Statistical grid-of-recording classification",
+      "evidence_urls": [
+        "https://doi.org/10.1109/TIFS.2015.2398367",
+        "https://doi.org/10.3390/app9153135"
+      ],
+      "evidence_scope": "2015 abstract identifies grids without concurrent references;2019 abstract describes power/audio across world grid locations.",
+      "measured_us_states": [],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "caveats": [
+        "Power grids are not51states;no independently validated state model verified.",
+        "Load,seasons,controls and topology can change statistics.",
+        "2019 publisher403;Crossref abstract inspected,not full text."
+      ]
+    },
+    {
+      "id": "local_harmonics_power_quality",
+      "title": "Local harmonic/distribution/coupling traits",
+      "evidence_urls": [
+        "https://doi.org/10.1109/WIECON-ECE.2018.8783110",
+        "https://doi.org/10.1016/j.forsciint.2019.110100"
+      ],
+      "evidence_scope": "2018 abstract uses ENF/harmonic features from nine grids in different countries;2019 bibliographic title studies recorder identification by ENF harmonic powers (full text/abstract not inspected).",
+      "measured_us_states": [],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "caveats": [
+        "60Hz/120Hz nominal alone is not a fingerprint.",
+        "Site/feeder harmonics can reflect appliance,coupling,recorder and filtering;state exclusivity not established.",
+        "Need cross-device,building and same-grid cross-state controls,not appliance recognition."
+      ]
+    }
+  ],
+  "measurement_sites": [
+    {
+      "id": "garg2013-md",
+      "state_code": "MD",
+      "measurement_site_id": null,
+      "site_id_origin": "Local bibliography key,not a published recorder ID.",
+      "source_id": "doi:10.1109/ICASSP.2013.6638180",
+      "catalog_source_id": null,
+      "locality": "College Park",
+      "candidate_grid_id": "us-eastern",
+      "measurement_start_utc": null,
+      "measurement_end_utc": null,
+      "measurement_date_status": "not_reported_in_inspected_paper",
+      "publication_year": 2013,
+      "cadence_seconds": 1,
+      "campaign_duration_hours": [
+        10,
+        4
+      ],
+      "evidence_urls": [
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "verification": "published_experiment_inspected",
+      "raw_sample_downloaded": false,
+      "limitations": [
+        "Measured mains,not state-specific voice validation. Calendar dates/raw files not verified."
+      ]
+    },
+    {
+      "id": "garg2013-nj",
+      "state_code": "NJ",
+      "measurement_site_id": null,
+      "site_id_origin": "Local bibliography key,not a published recorder ID.",
+      "source_id": "doi:10.1109/ICASSP.2013.6638180",
+      "catalog_source_id": null,
+      "locality": "Princeton",
+      "candidate_grid_id": "us-eastern",
+      "measurement_start_utc": null,
+      "measurement_end_utc": null,
+      "measurement_date_status": "not_reported_in_inspected_paper",
+      "publication_year": 2013,
+      "cadence_seconds": 1,
+      "campaign_duration_hours": [
+        10,
+        4
+      ],
+      "evidence_urls": [
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "verification": "published_experiment_inspected",
+      "raw_sample_downloaded": false,
+      "limitations": [
+        "Measured mains,not state-specific voice validation. Calendar dates/raw files not verified."
+      ]
+    },
+    {
+      "id": "garg2013-ga",
+      "state_code": "GA",
+      "measurement_site_id": null,
+      "site_id_origin": "Local bibliography key,not a published recorder ID.",
+      "source_id": "doi:10.1109/ICASSP.2013.6638180",
+      "catalog_source_id": null,
+      "locality": "Atlanta",
+      "candidate_grid_id": "us-eastern",
+      "measurement_start_utc": null,
+      "measurement_end_utc": null,
+      "measurement_date_status": "not_reported_in_inspected_paper",
+      "publication_year": 2013,
+      "cadence_seconds": 1,
+      "campaign_duration_hours": [
+        10,
+        4
+      ],
+      "evidence_urls": [
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "verification": "published_experiment_inspected",
+      "raw_sample_downloaded": false,
+      "limitations": [
+        "Measured mains,not state-specific voice validation. Calendar dates/raw files not verified."
+      ]
+    },
+    {
+      "id": "garg2013-il",
+      "state_code": "IL",
+      "measurement_site_id": null,
+      "site_id_origin": "Local bibliography key,not a published recorder ID.",
+      "source_id": "doi:10.1109/ICASSP.2013.6638180",
+      "catalog_source_id": null,
+      "locality": "Champaign",
+      "candidate_grid_id": "us-eastern",
+      "measurement_start_utc": null,
+      "measurement_end_utc": null,
+      "measurement_date_status": "not_reported_in_inspected_paper",
+      "publication_year": 2013,
+      "cadence_seconds": 1,
+      "campaign_duration_hours": [
+        4
+      ],
+      "evidence_urls": [
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "verification": "published_experiment_inspected",
+      "raw_sample_downloaded": false,
+      "limitations": [
+        "Measured mains,not state-specific voice validation. Calendar dates/raw files not verified."
+      ]
+    },
+    {
+      "id": "garg2013-nc",
+      "state_code": "NC",
+      "measurement_site_id": null,
+      "site_id_origin": "Local bibliography key,not a published recorder ID.",
+      "source_id": "doi:10.1109/ICASSP.2013.6638180",
+      "catalog_source_id": null,
+      "locality": "Raleigh(text);Chapel Hill Fig.5(b) caption",
+      "candidate_grid_id": "us-eastern",
+      "measurement_start_utc": null,
+      "measurement_end_utc": null,
+      "measurement_date_status": "not_reported_in_inspected_paper",
+      "publication_year": 2013,
+      "cadence_seconds": 1,
+      "campaign_duration_hours": [
+        4
+      ],
+      "evidence_urls": [
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "verification": "published_experiment_inspected",
+      "raw_sample_downloaded": false,
+      "limitations": [
+        "Measured mains,not state-specific voice validation. Calendar dates/raw files not verified."
+      ]
+    },
+    {
+      "id": "pgf-us_co01",
+      "state_code": "CO",
+      "measurement_site_id": "US_CO01",
+      "site_id_origin": "Published campaign ID,not necessarily distinct sensor.",
+      "source_id": "metadata:US_CO01",
+      "catalog_source_id": null,
+      "locality": "Boulder, Colorado",
+      "candidate_grid_id": "us-western",
+      "measurement_start_utc": "2024-01-16T23:38:35Z",
+      "measurement_end_utc": "2024-11-18T13:25:34Z",
+      "measurement_date_status": "full_file_utc_range_audited",
+      "publication_year": 2026,
+      "metadata_publication_date": "2026-08-24",
+      "cadence_seconds": 1,
+      "evidence_urls": [
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/download/kbxh3/"
+      ],
+      "verification": "full_file_checksum_and_quality_audited",
+      "raw_sample_downloaded": true,
+      "sample_bytes": 2048,
+      "normalization": "60+raw_mHz/1000;semicolon;UTC;quality0 only",
+      "limitations": [
+        "Historical site evidence,not state-exclusive or current-call reference; locality and calibration are not independently established.",
+        "13.30 percent of rows are QI2 interpolated; exclude them despite continuous one-second timestamps."
+      ],
+      "file_size_bytes": 1110495125,
+      "file_manifest_url": "https://api.osf.io/v2/files/6a011a15d2b21bda96790083/",
+      "file_sha256_from_manifest": "42b558632b2be6fc9e61e4b47fceef8ab2800cd0c76bd0d5f35b6c942f0e740d",
+      "file_sha256_independently_verified": true,
+      "full_file_downloaded": true,
+      "full_campaign_audit": {
+        "audited_on": "2026-12-17",
+        "rows": 26488020,
+        "quality_counts": {"0": 22964360, "2": 3523660},
+        "invalid_timestamp_rows": 0,
+        "positive_gap_intervals": 0,
+        "duplicate_timestamps": 0,
+        "backward_intervals": 0,
+        "longest_excluded_quality_run_rows": 2552058,
+        "qi0_nonfinite_frequency_rows": 0,
+        "qi0_out_of_range_rows": 0,
+        "frequency_qi0": {
+          "samples": 22964360,
+          "mean_hz": 59.999827981200255,
+          "std_population_hz": 0.01814719192833077,
+          "min_hz": 59.835881882,
+          "max_hz": 60.089570823
+        },
+        "validated_reference_window": {
+          "start_utc": "2024-01-17T00:00:00Z",
+          "stop_exclusive_utc": "2024-01-17T01:00:00Z",
+          "rows": 3600,
+          "sha256": "5fe099bc406a4fa9742588a4e4b9df345e157fb017fe69aefc98ff7338bd7e57"
+        },
+        "scope": "Sample-weighted campaign quality and importer audit, not a validated state fingerprint"
+      }
+    },
+    {
+      "id": "pgf-us_fl01",
+      "state_code": "FL",
+      "measurement_site_id": "US_FL01",
+      "site_id_origin": "Published campaign ID,not necessarily distinct sensor.",
+      "source_id": "us-pgf-florida-2023",
+      "catalog_source_id": "us-pgf-florida-2023",
+      "locality": "Florida",
+      "candidate_grid_id": "us-eastern",
+      "measurement_start_utc": "2023-06-18T02:31:20Z",
+      "measurement_end_utc": "2023-07-06T15:26:08Z",
+      "measurement_date_status": "metadata_range_not_full_campaign_audited",
+      "publication_year": 2026,
+      "metadata_publication_date": "2026-08-24",
+      "cadence_seconds": 1,
+      "evidence_urls": [
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/download/w8x9b/"
+      ],
+      "verification": "leading_sample_and_metadata_verified",
+      "raw_sample_downloaded": true,
+      "sample_bytes": 2048,
+      "normalization": "60+raw_mHz/1000;semicolon;UTC;quality0 only",
+      "limitations": [
+        "Historical site evidence,not state-exclusive,current-call reference or full campaign continuity audit."
+      ]
+    },
+    {
+      "id": "pgf-us_ut01",
+      "state_code": "UT",
+      "measurement_site_id": "US_UT01",
+      "site_id_origin": "Published campaign ID,not necessarily distinct sensor.",
+      "source_id": "us-pgf-utah-2019",
+      "catalog_source_id": "us-pgf-utah-2019",
+      "locality": "Salt Lake City, Utah",
+      "candidate_grid_id": "us-western",
+      "measurement_start_utc": "2019-05-19T02:54:06Z",
+      "measurement_end_utc": "2019-05-25T11:58:16Z",
+      "measurement_date_status": "metadata_range_not_full_campaign_audited",
+      "publication_year": 2026,
+      "metadata_publication_date": "2026-08-24",
+      "cadence_seconds": 1,
+      "evidence_urls": [
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/8rp4v/download"
+      ],
+      "verification": "leading_sample_and_metadata_verified",
+      "raw_sample_downloaded": true,
+      "sample_bytes": 2048,
+      "normalization": "60+raw_mHz/1000;semicolon;UTC;quality0 only",
+      "limitations": [
+        "Historical site evidence,not state-exclusive,current-call reference or full campaign continuity audit."
+      ]
+    },
+    {
+      "id": "pgf-us_tx01",
+      "state_code": "TX",
+      "measurement_site_id": "US_TX01",
+      "site_id_origin": "Published campaign ID,not necessarily distinct sensor.",
+      "source_id": "us-pgf-texas-2019-01",
+      "catalog_source_id": "us-pgf-texas-2019-01",
+      "locality": "College Station, Texas",
+      "candidate_grid_id": "us-texas",
+      "measurement_start_utc": "2019-05-15T04:35:36Z",
+      "measurement_end_utc": "2019-05-16T15:03:56Z",
+      "measurement_date_status": "metadata_range_not_full_campaign_audited",
+      "publication_year": 2026,
+      "metadata_publication_date": "2026-08-24",
+      "cadence_seconds": 1,
+      "evidence_urls": [
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/t5wxz/download"
+      ],
+      "verification": "leading_sample_and_metadata_verified",
+      "raw_sample_downloaded": true,
+      "sample_bytes": 2048,
+      "normalization": "60+raw_mHz/1000;semicolon;UTC;quality0 only",
+      "limitations": [
+        "Historical site evidence,not state-exclusive,current-call reference or full campaign continuity audit."
+      ]
+    },
+    {
+      "id": "pgf-us_tx02",
+      "state_code": "TX",
+      "measurement_site_id": "US_TX02",
+      "site_id_origin": "Published campaign ID,not necessarily distinct sensor.",
+      "source_id": "us-pgf-texas-2019-02",
+      "catalog_source_id": "us-pgf-texas-2019-02",
+      "locality": "College Station, Texas",
+      "candidate_grid_id": "us-texas",
+      "measurement_start_utc": "2019-05-20T07:21:15Z",
+      "measurement_end_utc": "2019-05-23T23:59:58Z",
+      "measurement_date_status": "metadata_range_not_full_campaign_audited",
+      "publication_year": 2026,
+      "metadata_publication_date": "2026-08-24",
+      "cadence_seconds": 1,
+      "evidence_urls": [
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/zngy8/download"
+      ],
+      "verification": "leading_sample_and_metadata_verified",
+      "raw_sample_downloaded": true,
+      "sample_bytes": 2048,
+      "normalization": "60+raw_mHz/1000;semicolon;UTC;quality0 only",
+      "limitations": [
+        "Historical site evidence,not state-exclusive,current-call reference or full campaign continuity audit."
+      ]
+    }
+  ],
+  "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "candidate_grid_ids": [
+        "us-alaska"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.akenergyauthority.org/"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": true,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "multiple_subgrids"
+      ],
+      "notes": [
+        "Area-only umbrella: multiple independent local/Railbelt/remote grids. Statewide frequency reference invalid; establish actual subgrid/source.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/download/kbxh3/"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "pgf-us_co01"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/download/w8x9b/"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "pgf-us_fl01"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "garg2013-ga"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "candidate_grid_ids": [
+        "us-hawaii"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.hawaiianelectric.com/about-us"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": true,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "multiple_subgrids"
+      ],
+      "notes": [
+        "Area-only umbrella: multiple independent island grids; Hawaiian Electric excludes Kauai. Statewide frequency reference invalid; establish actual subgrid/source.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "garg2013-il"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "garg2013-md"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "candidate_grid_ids": [
+        "us-eastern",
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": true,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Eastern/western Montana can differ. Verify serving utility; schematic maps do not establish address-level boundaries.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "candidate_grid_ids": [
+        "us-eastern",
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": true,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Western Nebraska/panhandle and eastern areas can differ. Verify serving utility; schematic maps do not establish address-level boundaries.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "garg2013-nj"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "candidate_grid_ids": [
+        "us-eastern",
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": true,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Mostly Western, but eastern New Mexico can be Eastern. Verify serving utility; schematic maps do not establish address-level boundaries.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://www.ece.umd.edu/~minwu/public_paper/Conf13/1305_ENFLocalize_icassp13.pdf"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "garg2013-nc"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "candidate_grid_ids": [
+        "us-eastern",
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": true,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Western South Dakota/Black Hills and eastern areas can differ. Verify serving utility; schematic maps do not establish address-level boundaries.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "candidate_grid_ids": [
+        "us-eastern",
+        "us-western",
+        "us-texas"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/t5wxz/download",
+        "https://osf.io/zngy8/download"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "pgf-us_tx01",
+        "pgf-us_tx02"
+      ],
+      "topology_ambiguous": true,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Mostly ERCOT; El Paso/far west Western; Panhandle/east/northeast can be Eastern. Verify serving utility; schematic maps do not establish address-level boundaries.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "research_candidate",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php",
+        "https://power-grid-frequency.org/assets/files/example_metadata_various_campaigns_python.json",
+        "https://osf.io/8rp4v/download"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [
+        "pgf-us_ut01"
+      ],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "Labelled sites only;no state discrimination validation."
+      ]
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "candidate_grid_ids": [
+        "us-eastern"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "candidate_grid_ids": [
+        "us-western"
+      ],
+      "fingerprint_status": "not_established",
+      "evidence_urls": [
+        "https://www.energy.gov/oe/learn-more-about-interconnections",
+        "https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php"
+      ],
+      "required_data": [
+        "synchronized_sites",
+        "independent_validation",
+        "audio_transfer"
+      ],
+      "measurement_site_ids": [],
+      "topology_ambiguous": false,
+      "cross_state_ambiguities": [
+        "shared_grid_not_state_border",
+        "within_state_and_cross_state_controls"
+      ],
+      "notes": [
+        "Coarse interconnected-supply candidate; not state proof. Check utility, isolated supply and historical topology.",
+        "No state-labelled measured evidence verified in bounded sources;not proof of nonexistence."
+      ]
+    }
+  ]
+}

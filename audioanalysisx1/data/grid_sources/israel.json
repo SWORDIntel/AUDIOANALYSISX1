@@ -1,0 +1,88 @@
+{
+      "schema_version": 1,
+      "country_code": "IL",
+      "regions": [
+        {
+          "id": "il-national",
+          "name": "Israel national grid",
+          "country_code": "IL",
+          "nominal_hz": 50,
+          "synchronous_scope": "Israel national electricity system; the cited official overview describes an electricity island, not a synchronous extension of the UK or continental European grids. This catalogue does not establish every local supply connection or islanded generator.",
+          "status": "no_verified_public_historical",
+          "sources": [
+            {
+              "id": "il-worldstandards-nominal",
+              "title": "Israel - Power plug, socket and mains voltage",
+              "publisher": "WorldStandards",
+              "url": "https://www.worldstandards.eu/electricity/plug-voltage-by-country/israel/",
+              "kind": "nominal_frequency",
+              "access": "public",
+              "verification": "metadata_verified",
+              "checked_on": "2026-12-17",
+              "cadence_seconds": null,
+              "coverage": "Secondary nominal mains specification, not an Israeli operator standard or measured frequency archive.",
+              "evidence_excerpt": "the voltage in Israel is 230 volts and the frequency is 50 Hz"
+            },
+            {
+              "id": "il-tradegov-topology",
+              "title": "Israel - Energy: Electricity Infrastructure",
+              "publisher": "U.S. International Trade Administration",
+              "url": "https://www.trade.gov/country-commercial-guides/israel-energy",
+              "kind": "grid_topology",
+              "access": "public",
+              "verification": "metadata_verified",
+              "checked_on": "2026-12-17",
+              "cadence_seconds": null,
+              "coverage": "Official sector overview describes an electricity island and planned interconnections; not measured frequency data or proof of current connection status at every location.",
+              "evidence_excerpt": "Israel is currently an electricity island; its grid network is not connected to the systems of neighboring countries"
+            },
+            {
+              "id": "il-noga-portal",
+              "title": "Noga independent system operator portal (unverified archive lead)",
+              "publisher": "Noga - Israel Independent System Operator",
+              "url": "https://www.noga-iso.co.il/en/",
+              "kind": "grid_topology",
+              "access": "not_verified",
+              "verification": "not_verified",
+              "checked_on": "2026-12-17",
+              "cadence_seconds": null,
+              "coverage": "HTTP 403 blocked this bounded check. No live-frequency chart, historical frequency archive, schema, cadence, or request entitlement verified."
+            },
+            {
+              "id": "il-iec-portal",
+              "title": "Israel Electric Corporation portal (unverified archive lead)",
+              "publisher": "Israel Electric Corporation",
+              "url": "https://www.iec.co.il/en",
+              "kind": "grid_topology",
+              "access": "not_verified",
+              "verification": "not_verified",
+              "checked_on": "2026-12-17",
+              "cadence_seconds": null,
+              "coverage": "HTTP 200 application shell only; no frequency samples or archive metadata verified."
+            },
+            {
+              "id": "il-icsee-2018-frequency-research",
+              "title": "Electrification Israel Railroads: Network Frequency Instability and Challenges of Distribution Voltage Control",
+              "publisher": "IEEE; bibliographic metadata via Crossref",
+              "url": "https://api.crossref.org/works/10.1109/ICSEE.2018.8646048",
+              "kind": "research_frequency",
+              "access": "public",
+              "verification": "metadata_verified",
+              "checked_on": "2026-12-17",
+              "cadence_seconds": null,
+              "coverage": "2018 conference publication metadata only. Full-text measurements and an accompanying timestamped national ENF dataset were not verified; this is not an importable historical reference."
+            }
+          ],
+          "limitations": [
+            "No public timestamped high-resolution historical Israeli grid-frequency sample was verified in this bounded check; this is a research gap, not a claim that no data exists.",
+            "Nominal 50 Hz and grid topology do not supply historical ENF deviations. Neither demand/generation statistics nor an unarchived live chart substitutes for a timestamped frequency reference.",
+            "No historical coverage dates, sampling cadence, frequency precision, CSV columns, or timezone schema are established; no timeseries is bundled or fabricated.",
+            "A user-provided canonical CSV remains usable through the reference importer with independently documented provenance. Israeli local timestamps require unambiguous UTC offsets, especially around Asia/Jerusalem daylight-saving transitions.",
+            "National scope is a catalogue label, not a method for attributing a recording to Israel; matching nominal frequency alone cannot distinguish other 50 Hz grids."
+          ],
+          "topology_urls": [
+            "https://www.trade.gov/country-commercial-guides/israel-energy"
+          ]
+        }
+      ]
+    }

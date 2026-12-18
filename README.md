@@ -15,6 +15,7 @@ accuracy and federal compliance have not been established by the included tests.
 
 [Implementation status](#implementation-status) · [Installation](#installation) ·
 [Voice changer](#voice-changer) · [Audio analysis](#audio-analysis) ·
+[Live calls](#live-incoming-calls) ·
 [Documentation](#documentation)
 
 ## Implementation status
@@ -25,6 +26,7 @@ accuracy and federal compliance have not been established by the included tests.
 | Male-to-female effects | Male-to-female and subtle presets feed the actual audio processor | Pitch/timbre transformation, not a guarantee of a natural female voice or identity concealment. |
 | Forensic analysis | Pitch extraction, Praat formants, artifact heuristics, pretrained AI classifier, plots and JSON/Markdown reports | Investigative signals, not proof of manipulation or biological sex. Confidence scores are not calibrated accuracy rates. |
 | Analysis API | FastAPI jobs, uploads, batch handling, result retrieval, webhooks and WebSocket chunk ingestion | WebSocket chunks are assembled and then analyzed. This is not a live voice-conversion endpoint. |
+| Live call analysis | Linux per-stream Telegram/64Gram attachment or explicit sink-monitor capture, rolling ENF peaks, grid-reference comparison and additional synthetic-voice screening | App tags do not prove call membership; sink-monitor mode needs manual isolation. Heuristics are non-specific; local model weights are optional and not bundled. ENF cannot establish recording authenticity, time or location. |
 | FVOAS controller | Driver bindings, preset/state management, telemetry interfaces and adaptive parameter calculations | Requires external DSMIL driver/services for system integration. Without the driver it uses simulation, not the standalone DSP audio stream. |
 | OpenVINO | Model-loading/inference wrappers and device configuration | Supply a compatible trained conversion model. The controller ML hook only reads statistics; no-model fallbacks return unchanged audio. Female target conditioning is not implemented. |
 | Integrity and crypto | Report hashes; optional external DSSSL crypto integration | Unkeyed hashes are not authenticated signatures or a trusted chain of custody. DSSSL services are not bundled here. |
@@ -168,6 +170,58 @@ validation. A flagged recording is not conclusive evidence of alteration.
 Hash verification checks consistency with recorded hashes, not authenticity
 against a trusted signer.
 
+### Live incoming calls
+
+```bash
+# Start/join a Telegram or 64Gram call first, then discover its playback:
+python -m audioanalysisx1.cli.live --list-call-streams
+python -m audioanalysisx1.cli.live --attach-app telegram
+# If multiple streams exist, choose an index from the listing:
+python -m audioanalysisx1.cli.live --attach-app 64gram --stream-index 123
+# Existing explicit monitor mode (Signal label only; isolate by routing):
+python -m audioanalysisx1.cli.live --list-sources
+python -m audioanalysisx1.cli.live \
+  --source 'YOUR_OUTPUT_SINK.monitor' --application signal
+```
+
+Telegram/64Gram attachment monitors one selected playback stream without changing
+its output or microphone route; unrelated same-sink playback is excluded. App
+tags are self-reported, and a stream may include notifications/media as well as
+a call. This is not an account API, call-state detector or voice-only filter.
+Stream disappearance/output changes fail closed; no automatic reattachment.
+
+The Linux desktop monitor path measures 50/60 Hz fundamentals and 100/120 Hz
+harmonics in rolling windows, and screens for additional synthetic-voice
+indicators. Supply `--reference` plus region/source metadata for historical grid
+correlation, and repeat `--ai-model /local/model` for local model-backed TTS or
+voice-cloning classification. No audio is saved or models downloaded implicitly.
+
+```bash
+python -m audioanalysisx1.cli.live --list-grid-regions --country UK
+python -m audioanalysisx1.cli.live --list-grid-regions --country US --us-state TX
+python -m audioanalysisx1.cli.live --list-grid-regions --country Israel
+```
+
+The source catalogue covers UK grids, all 50 US states plus DC as candidate-grid
+mappings, and Israel. Verified historical samples exist for GB and the continental
+US interconnections; other catalogue entries explicitly disclose unverified
+historical coverage. State selection is not state geolocation from ENF.
+
+```bash
+# Explicit delayed-current GB reference collection; no audio is opened.
+python -m audioanalysisx1.cli.grid_feed --grid-region uk-gb \
+  --feed elexon-gb-frequency --once
+```
+
+[Current feed collection](docs/CURRENT_GRID_FEEDS.md) has a verified GB preset;
+US/Israel/NI current-feed gaps remain explicit, with an operator-provided HTTPS
+JSON option. The [state fingerprint audit](docs/US_STATE_ENF_FINGERPRINTS.md)
+records 9 measured-site research candidates, 42 jurisdictional evidence gaps,
+and **no validated state-specific fingerprints**. No state classifier is claimed.
+Large local campaigns also support [offline date/quality indexing and bounded,
+quality-preserving window extraction](docs/GRID_ARCHIVE_INDEX.md).
+See [live capture, routing, references and limits](docs/LIVE_CALL_ANALYSIS.md).
+
 ### Analysis API and deployment
 
 ```bash
@@ -188,7 +242,7 @@ result = client.wait_for_result(job["job_id"])
 print(result["ALTERATION_DETECTED"])
 ```
 
-See [API features](API_FEATURES.md) and the [API guide](docs/API_GUIDE.md).
+See [API features](docs/API_FEATURES.md) and the [API guide](docs/API_GUIDE.md).
 The provided container configuration can be built with:
 
 ```bash
@@ -272,11 +326,13 @@ latency/underruns, and hardware/UI end-to-end checks.
 
 ## Documentation
 
+- [Complete documentation index](docs/README.md)
 - [Getting started](docs/getting-started.md)
-- [Voice modification guide](docs/VOICE_MODIFICATION_GUIDE.md) and [features](VOICE_MOD_FEATURES.md)
+- [Voice modification guide](docs/VOICE_MODIFICATION_GUIDE.md) and [features](docs/VOICE_MOD_FEATURES.md)
 - [Usage](docs/usage.md) and [technical notes](docs/technical.md)
-- [API reference](docs/api-reference.md), [API guide](docs/API_GUIDE.md) and [features](API_FEATURES.md)
-- [Deployment](docs/deployment.md) and [AVX2 build guide](docs/AVX2_BUILD_GUIDE.md)
+- [Live Telegram/64Gram attachment, Signal capture, ENF and synthetic-voice screening](docs/LIVE_CALL_ANALYSIS.md)
+- [API reference](docs/api-reference.md), [API guide](docs/API_GUIDE.md) and [features](docs/API_FEATURES.md)
+- [Deployment](docs/deployment.md), [AVX2 quick start](docs/AVX2_QUICKSTART.md) and [build guide](docs/AVX2_BUILD_GUIDE.md)
 - [FVOAS overview](docs/FVOAS_OVERVIEW.md) and [dynamic integration](docs/DYNAMIC_ANONYMIZATION.md)
 - [OpenVINO integration](docs/OPENVINO_ML_INTEGRATION.md)
 - [Federal integration notes](docs/FEDERAL_COMPLIANCE.md)
@@ -294,7 +350,7 @@ protection or conclusive forensic decisions.
 
 ## License
 
-This project is licensed under the **SWORD Restricted Source Licence v1.1 (SRSL-1.1)**. Personal and non-commercial use is permitted under its terms; commercial exploitation requires a separate written agreement. See [LICENSE](LICENSE) and [licence scope notes](SRSL_MIGRATION.md). Electron app packaging independently declares MIT; prior rights and independently licensed components are not overridden.
+This project is licensed under the **SWORD Restricted Source Licence v1.1 (SRSL-1.1)**. Personal and non-commercial use is permitted under its terms; commercial exploitation requires a separate written agreement. See [LICENSE](LICENSE) and [licence scope notes](docs/SRSL_MIGRATION.md). Electron app packaging independently declares MIT; prior rights and independently licensed components are not overridden.
 
 ## Acknowledgments and support
 
